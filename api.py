@@ -1,7 +1,10 @@
 from functools import lru_cache
+from pathlib import Path
 
 import joblib
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from threadpoolctl import threadpool_limits
 
 from train import predict
@@ -31,3 +34,20 @@ def forecast():
         }
         for t, v in zip(x.index, values, strict=True)
     ]
+
+
+@app.get("/replay")
+def replay():
+    if not Path("data/replay.json").exists():
+        raise HTTPException(
+            503, "Run uv run python replay.py to generate the historical data"
+        )
+    return FileResponse("data/replay.json", media_type="application/json")
+
+
+@app.get("/performance")
+def performance():
+    return FileResponse("annual.json", media_type="application/json")
+
+
+app.mount("/", StaticFiles(directory="web", html=True), name="studio")

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BikeCast • Demand replay</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong
+          ><svg
+            width="40"
+            height="28"
+            viewBox="0 0 42 28"
+            stroke="#bffa60"
+            stroke-width="2.6"
+            fill="none"
+          >
+            <circle cx="9" cy="18" r="7" />
+            <circle cx="33" cy="18" r="7" />
+            <path d="M9 18L17 6H28L20 18H9M20 18L15 3H10M33 18L27 2H33" />
+          </svg>
+          BikeCast</strong
+        ><span>Network analytics</span>
+        <nav>
+          <a href="/docs">API docs ↗</a
+          ><button id="export">↓ &nbsp; Export CSV</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="bar lead">
+        <div>
+          <small
+            ><i></i> HISTORICAL REPLAY &nbsp; / &nbsp; WASHINGTON, DC</small
+          >
+          <h1>Demand explorer</h1>
+        </div>
+        <div class="pick">
+          <button id="prev" aria-label="Previous day">←</button
+          ><input
+            id="day"
+            type="date"
+            min="2012-01-01"
+            max="2012-12-31"
+            value="2012-09-12"
+            aria-label="Replay date"
+          /><button id="next" aria-label="Next day">→</button>
+        </div>
+      </div>
+      <div id="metrics"></div>
+      <div class="layout">
+        <section>
+          <div class="bar">
+            <h2>Hourly rentals</h2>
+            <select id="interval" aria-label="Prediction band">
+              <option>80%</option>
+              <option selected>90%</option>
+              <option>95%</option>
+              <option>Fixed 90%</option>
+            </select>
+          </div>
+          <div class="legend">
+            <span>● &nbsp;Forecast</span><span>● &nbsp;Observed</span
+            ><span>▰ &nbsp;Prediction band</span
+            ><label
+              ><input id="baseline" type="checkbox" /> Weekly median</label
+            >
+          </div>
+          <svg
+            id="plot"
+            viewBox="0 0 780 300"
+            role="img"
+            aria-label="Hourly forecast against observed demand"
+          ></svg>
+          <div id="readout"></div>
+          <input
+            id="hour"
+            aria-label="Inspect hour"
+            type="range"
+            min="0"
+            max="23"
+            value="17"
+          />
+        </section>
+        <section class="plan">
+          <small>SCENARIO &nbsp; / &nbsp; 01</small>
+          <h2>Capacity planner</h2>
+          <p>Simulate a network-wide limit on trips served per hour.</p>
+          <div class="bar">
+            <label for="capacity">Hourly limit</label><b id="cap"></b>
+          </div>
+          <input
+            id="capacity"
+            type="range"
+            min="100"
+            max="1000"
+            step="25"
+            value="550"
+          />
+          <div id="bars"></div>
+          <div id="short"></div>
+          <p>
+            Excess demand is calculated from the point forecast. It excludes
+            bike returns and station constraints.
+          </p>
+        </section>
+      </div>
+      <section class="season">
+        <div class="bar">
+          <h2>Seasonal patterns</h2>
+          <select id="heat" aria-label="Heatmap metric">
+            <option value="actual">Mean demand</option>
+            <option value="error">Absolute error</option>
+          </select>
+        </div>
+        <div id="matrix"></div>
+        <p id="cell">
+          Each cell represents one hour of the day averaged across a month.
+          Select a row to replay that month.
+        </p>
+      </section>
+      <section>
+        <h2>2012 model report</h2>
+        <div id="report"></div>
+        <p>
+          12 expanding windows · 28 calibration days per fold · Unobserved hours
+          excluded from evaluation
+        </p>
+      </section>
+      <footer>
+        Bike Sharing Dataset · H. Fanaee-T ·
+        <a href="https://doi.org/10.24432/C5W894">UCI ↗</a>
+      </footer>
+    </main>
+    <div role="alert" id="err" hidden></div>
+  </body>
+</html>
