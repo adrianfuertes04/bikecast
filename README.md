@@ -12,7 +12,7 @@ From the repository root with Python 3.12 and [uv](https://docs.astral.sh/uv/)
 uv run --locked python demo.py
 ```
 
-Open [the workspace](http://127.0.0.1:18102/) or [the API reference](http://127.0.0.1:18102/docs). The first run downloads checksum-verified data and trains locally. Load only joblib files you produced yourself. The UI is served by FastAPI with bundled fonts. No Node installation or cloud key is needed.
+Open [the workspace](http://127.0.0.1:18102/) or [the API reference](http://127.0.0.1:18102/docs). The first run downloads checksum-verified data and trains locally. Load only joblib files you produced yourself. The UI is served by FastAPI with bundled fonts. No Node installation or cloud key is needed. `GET /health` returns a lightweight status check for uptime monitors.
 
 ## Year-long replay
 

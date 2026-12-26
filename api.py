@@ -12,6 +12,11 @@ from train import predict
 app = FastAPI(title="BikeCast")
 
 
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "bikecast"}
+
+
 @lru_cache
 def artifact():
     try:

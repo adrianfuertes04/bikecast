@@ -37,3 +37,9 @@ def test_interval(monkeypatch):
     data = TestClient(api.app).get("/forecast").json()
     assert len(data) == 24
     assert all(0 <= r["low"] <= r["rentals"] <= r["high"] for r in data)
+
+
+def test_health():
+    response = TestClient(api.app).get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "service": "bikecast"}
