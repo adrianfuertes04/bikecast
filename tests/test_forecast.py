@@ -43,3 +43,10 @@ def test_health():
     response = TestClient(api.app).get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "service": "bikecast"}
+
+
+def test_performance_missing_summary_is_503(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    response = TestClient(api.app).get("/performance")
+    assert response.status_code == 503
+    assert "replay.py" in response.json()["detail"]

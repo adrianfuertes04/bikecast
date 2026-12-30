@@ -52,6 +52,10 @@ def replay():
 
 @app.get("/performance")
 def performance():
+    if not Path("annual.json").exists():
+        raise HTTPException(
+            503, "Run uv run python replay.py to generate the annual summary"
+        )
     return FileResponse("annual.json", media_type="application/json")
 
 
